@@ -199,7 +199,7 @@ def build_ui():
                 "inference": inference_tab,
                 "realtime": realtime_tab,
                 "tts": tts_tab,
-                "narration": narration_tab,
+                "narration": lambda: narration_tab(i18n),
                 "models": download_tab,
                 "training": train_tab,
                 "blender": voice_blender_tab,
