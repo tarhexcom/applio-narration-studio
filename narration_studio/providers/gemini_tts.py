@@ -30,7 +30,7 @@ class GeminiTTSProvider(TTSProvider):
         style = request.style or "Natural, clear Persian narration. Keep a consistent voice and moderate pace."
         response = self._load().models.generate_content(
             model=self.model_id,
-            contents=[{"role": "user", "parts": [{"text": style + "\\n\\n" + request.text}]}],
+            contents=[{"role": "user", "parts": [{"text": style + "\n\n" + request.text}]}],
             config={"response_modalities": ["AUDIO"], "speech_config": {"voice_config": {"voice": self.voice}}},
         )
         audio = None
