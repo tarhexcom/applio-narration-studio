@@ -53,7 +53,7 @@ class GeminiTTSProvider(TTSProvider):
         try:
             response = client.models.generate_content(
                 model=self.model_id,
-                contents=[{"role": "user", "parts": [{"text": style + "\\n\\n" + request.text}]}],
+                contents=[{"role": "user", "parts": [{"text": style + "\n\n" + request.text}]}],
                 config={"response_modalities": ["AUDIO"],
                         "speech_config": {"voice_config": {"voice": self.voice}}},
             )
