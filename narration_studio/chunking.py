@@ -6,7 +6,7 @@ from .text import normalize_persian_text
 _SENTENCE_END = re.compile(r"(?<=[.!؟?؛…])\s+")
 
 def split_narration(text: str, max_chars: int = 700, min_chars: int = 180) -> List[str]:
-    """Split at sentence boundaries; preserve all text, including long single tokens."""
+    """Split at sentence boundaries; never split a word or drop a long token."""
     if max_chars < 1 or min_chars < 0:
         raise ValueError("max_chars must be positive and min_chars non-negative")
     normalized = normalize_persian_text(text)
@@ -25,7 +25,11 @@ def split_narration(text: str, max_chars: int = 700, min_chars: int = 180) -> Li
             while len(remaining) > max_chars:
                 cut = remaining.rfind(" ", 0, max_chars + 1)
                 if cut <= 0:
-                    cut = max_chars
+                    cut = remaining.find(" ", max_chars)
+                    if cut < 0:
+                        pieces.append(remaining)
+                        remaining = ""
+                        break
                 pieces.append(remaining[:cut].strip())
                 remaining = remaining[cut:].strip()
             if remaining:
