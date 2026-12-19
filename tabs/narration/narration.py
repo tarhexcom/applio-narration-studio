@@ -47,6 +47,7 @@ def _run_narration(text, provider_id, reference_audio, output_root, max_chars, s
             reference_audio=Path(reference_audio) if reference_audio else None,
             max_chars=int(max_chars),
             settings={"style": style} if style else {},
+            style=style,
             on_chunk=on_chunk,
         )
         files = [str(Path(p)) for p in result.get("outputs", []) if Path(p).is_file()]
@@ -88,7 +89,6 @@ def narration_tab():
             label="متن کامل نریشن",
             placeholder="متن نریشن فارسی را اینجا وارد کنید...",
             lines=14,
-            rtl=True,
         )
         max_chars = gr.Slider(
             minimum=100,
