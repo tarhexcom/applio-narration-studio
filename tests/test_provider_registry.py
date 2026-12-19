@@ -22,3 +22,11 @@ class RegistryTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class DefaultFactoryTests(unittest.TestCase):
+    def test_default_registry_has_lazy_chatterbox_adapter(self):
+        from narration_studio.factory import create_default_registry
+        provider = create_default_registry().get("chatterbox-persian-expressive")
+        self.assertEqual(provider.recommended_chunk_chars, 120)
+        self.assertIsNone(provider._model)
