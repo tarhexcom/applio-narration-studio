@@ -32,3 +32,13 @@ No TTS model is integrated or executed by this foundation commit. No GPU inferen
 Run from the repository root:
 
     python -m unittest discover -s tests -v
+
+
+## Chatterbox Persian Expressive adapter
+The optional adapter is implemented in `narration_studio/providers/chatterbox_persian.py`. It loads the base multilingual Chatterbox runtime lazily, downloads the Persian expressive T3 checkpoint on first use (or accepts a local checkpoint path), applies the fine-tuned weights strictly, and synthesizes with `language_id=None` plus a reference audio prompt. It writes WAV output through SoundFile. The adapter's recommended chunk size is 120 characters, consistent with the Persian checkpoint's documented short-chunk guidance.
+
+Install its optional requirements only in a separate Python 3.11 worker environment:
+
+    python -m pip install -r requirements-narration-chatterbox.txt
+
+The provider adapter's behavior is covered with a fake model/writer. This verifies the adapter contract and argument mapping without downloading multi-gigabyte weights or claiming real GPU/audio quality validation.
