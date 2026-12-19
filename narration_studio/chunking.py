@@ -3,7 +3,7 @@ import re
 from typing import List
 from .text import normalize_persian_text
 
-_SENTENCE_END = re.compile(r"(?<=[.!؟?؛…])\\s+")
+_SENTENCE_END = re.compile(r"(?<=[.!؟?؛…])\s+")
 
 def split_narration(text: str, max_chars: int = 700, min_chars: int = 180) -> List[str]:
     """Split at sentence boundaries; preserve all text, including long single tokens."""
@@ -13,7 +13,7 @@ def split_narration(text: str, max_chars: int = 700, min_chars: int = 180) -> Li
     if not normalized:
         return []
     sentences = []
-    for paragraph in re.split(r"\\n+", normalized):
+    for paragraph in re.split(r"\n+", normalized):
         if paragraph.strip():
             sentences.extend(x.strip() for x in _SENTENCE_END.split(paragraph.strip()) if x.strip())
     chunks: List[str] = []
