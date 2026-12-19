@@ -244,7 +244,7 @@ def launch_gradio(server_name: str, server_port: int) -> None:
     # Print the browser URL explicitly: Colab may not surface Gradio's
     # startup log reliably when the server keeps the cell running.
     public_url = share_url or local_url
-    print(f"\\nApplio is running. Open the panel: {public_url}", flush=True)
+    print(f"Applio is running. Open the panel: {public_url}", flush=True)
     if share_url:
         print("Keep this Colab cell running while using Applio.", flush=True)
     else:
