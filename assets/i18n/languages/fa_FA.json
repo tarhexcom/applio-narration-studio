@@ -93,5 +93,10 @@
   "Output and resume": "خروجی و ادامه پردازش",
   "Select a Persian TTS engine. Local model packages load only when selected.": "یک موتور تبدیل متن به گفتار فارسی انتخاب کنید. بسته مدل محلی فقط هنگام انتخاب بارگذاری می‌شود.",
   "Paste the complete script. It is normalized and split at sentence boundaries.": "متن کامل نریشن را وارد کنید. متن استانداردسازی و بر اساس مرز جمله‌ها تقسیم می‌شود.",
-  "Each completed chunk is checkpointed. Re-running the same job resumes matching chunks.": "پس از تکمیل هر بخش، وضعیت آن ذخیره می‌شود. با اجرای دوباره همان کار، بخش‌های قبلی بازیابی می‌شوند."
+  "Each completed chunk is checkpointed. Re-running the same job resumes matching chunks.": "پس از تکمیل هر بخش، وضعیت آن ذخیره می‌شود. با اجرای دوباره همان کار، بخش‌های قبلی بازیابی می‌شوند.",
+  "Chatterbox Persian Expressive (local)": "چترباکس فارسی اکسپرسیو (محلی)",
+  "ParsVoice XTTS-v2 (local)": "پارس‌ویس XTTS-v2 (محلی)",
+  "Google Gemini TTS (cloud)": "گوگل جمینای (ابری)",
+  "قطعه‌های تولیدشده": "قطعه‌های تولیدشده",
+  "نریشن تکمیل شد. {} قطعه تولید شد. فایل وضعیت: {}": "نریشن تکمیل شد. {} قطعه تولید شد. فایل وضعیت: {}"
 }
