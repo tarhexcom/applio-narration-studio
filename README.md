@@ -126,3 +126,16 @@ The initial Narration Studio foundation is available in [docs/PHASE_1_FOUNDATION
 Run the foundation tests with:
 
     python -m unittest discover -s tests -v
+
+
+### Persian TTS provider foundation
+
+Phase 1 now includes a provider registry, resumable chunk-by-chunk narration jobs, and an optional Chatterbox Persian Expressive adapter. The Chatterbox adapter loads its model lazily and is intended for a separate Python 3.11 worker environment; it does not add Chatterbox dependencies to Applio's main installation. See [Phase 1 documentation](./docs/PHASE_1_FOUNDATION.md).
+
+Optional worker dependencies:
+
+    python -m pip install -r requirements-narration-chatterbox.txt
+
+Run foundation tests:
+
+    python -m unittest discover -s tests -v
