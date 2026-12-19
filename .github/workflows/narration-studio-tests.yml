@@ -1,0 +1,24 @@
+name: Narration Studio Tests
+on:
+  push:
+    branches: [feature/narration-drive-batch]
+    paths:
+      - 'narration_studio/**'
+      - 'tests/test_narration_*.py'
+      - '.github/workflows/narration-studio-tests.yml'
+  pull_request:
+    paths:
+      - 'narration_studio/**'
+      - 'tests/test_narration_*.py'
+      - '.github/workflows/narration-studio-tests.yml'
+  workflow_dispatch:
+jobs:
+  unit-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Run dependency-free foundation tests
+        run: python -m unittest discover -s tests -v
