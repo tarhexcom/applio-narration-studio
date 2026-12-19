@@ -37,6 +37,7 @@ def run_narration_job(
     reference_audio: Optional[Path] = None,
     max_chars: Optional[int] = None,
     settings: Optional[Dict[str, Any]] = None,
+    style: Optional[str] = None,
     on_chunk: Optional[Callable[[int, int, str], None]] = None,
 ) -> Dict[str, Any]:
     """Synthesize chunks in order and checkpoint each completed chunk atomically.
@@ -81,6 +82,7 @@ def run_narration_job(
             result = provider.synthesize(SynthesisRequest(
                 text=chunk_text, output_path=output_path, language=language,
                 reference_audio=Path(reference_audio) if reference_audio else None,
+                style=style,
                 metadata=settings,
             ))
             produced = Path(result.audio_path)
