@@ -15,6 +15,7 @@ class ChatterboxPersianProvider(TTSProvider):
     display_name = "Chatterbox Persian Expressive"
     supported_languages = ("fa",)
     supports_voice_cloning = True
+    recommended_chunk_chars = 120
 
     def __init__(self, device: str = "auto", model: Any = None,
                  checkpoint_path: Optional[Path] = None,
