@@ -144,3 +144,17 @@ Run foundation tests:
 ### Additional optional TTS engines
 
 The provider registry now also includes optional ParsVoice XTTS-v2 and direct Gemini Flash-Lite TTS adapters. Install only the selected worker requirements; see [engine selection and Colab performance guidance](./docs/ENGINE_SELECTION.md). Gemini requires `GEMINI_API_KEY` and may incur API charges. ParsVoice runs in an isolated worker and downloads its model only when first used.
+
+
+### Google API Pool Manager
+
+The optional Google API Pool Manager supports owner-authorized accounts backed by
+distinct Google Cloud projects. It uses round-robin dispatch for fair project
+selection, reads API keys from environment secrets/Colab Secrets, and pauses
+the entire pool after a confirmed quota-exhaustion response rather than
+failing over to another account to bypass a quota. See
+[Google API Pool documentation](./docs/GOOGLE_API_POOL.md).
+
+Run its tests with:
+
+    python -m unittest tests.test_google_api_pool -v
