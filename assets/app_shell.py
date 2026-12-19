@@ -26,6 +26,7 @@ SECTIONS = (
             ("inference", "Convert Audio"),
             ("realtime", "Realtime"),
             ("tts", "Text to Speech"),
+            ("narration", "Narration Studio"),
         ),
     ),
     (
@@ -52,6 +53,7 @@ DESCRIPTIONS = {
     "inference": "Convert audio files using trained voice models with single and batch processing.",
     "realtime": "Transform your voice live with microphone input and realtime controls.",
     "tts": "Generate speech from text and convert it with your voice models.",
+    "narration": "Generate long-form Persian narration with resumable TTS engines.",
     "models": "Download and import voice models, indexes and pretrained weights.",
     "training": "Prepare your dataset, extract features, train and export a voice model.",
     "blender": "Combine two voice models into a single checkpoint.",
