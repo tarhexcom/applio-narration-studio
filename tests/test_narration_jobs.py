@@ -12,8 +12,10 @@ class FakeProvider(TTSProvider):
     def __init__(self, fail_once=False):
         self.calls = 0
         self.fail_once = fail_once
+        self.styles = []
     def synthesize(self, request: SynthesisRequest) -> SynthesisResult:
         self.calls += 1
+        self.styles.append(request.style)
         if self.fail_once and self.calls == 2:
             raise RuntimeError("simulated worker interruption")
         request.output_path.parent.mkdir(parents=True, exist_ok=True)
@@ -40,6 +42,18 @@ class NarrationJobTests(unittest.TestCase):
             result = run_narration_job(*args, max_chars=14)
             self.assertEqual(result["status"], "completed")
             self.assertLess(provider.calls - first_call_count, len(result["chunks"]))
+
+    def test_style_is_forwarded_to_provider(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp); provider = FakeProvider()
+            run_narration_job(
+                "این یک نریشن آزمایشی است.",
+                provider,
+                root / "audio",
+                root / "job.json",
+                style="آرام و مستند",
+            )
+            self.assertEqual(provider.styles, ["آرام و مستند"])
 
     def test_empty_text_rejected(self):
         with tempfile.TemporaryDirectory() as tmp:
