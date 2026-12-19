@@ -117,3 +117,12 @@ Open the notebook in Google Colab using this link:
 [Open Applio Narration Studio Drive Batch in Colab](https://colab.research.google.com/github/tarhexcom/applio-narration-studio/blob/feature/narration-drive-batch/assets/Applio_Narration_Studio_Drive_Batch.ipynb)
 
 Before running batch conversion, set the exact `.pth` model path and optional `.index` path in section 3B. Use only voice models you own or are authorized to use.
+
+
+## Applio Narration Studio (Phase 1)
+
+The initial Narration Studio foundation is available in [docs/PHASE_1_FOUNDATION.md](./docs/PHASE_1_FOUNDATION.md). It introduces a dependency-light TTS provider contract, conservative Persian text normalization, sentence-aware long-form chunking, and atomic job-manifest persistence. Model adapters and inference runtimes are intentionally not installed in the Applio host environment in this phase.
+
+Run the foundation tests with:
+
+    python -m unittest discover -s tests -v
