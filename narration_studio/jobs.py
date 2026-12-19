@@ -55,8 +55,10 @@ def run_narration_job(
     manifest = load_manifest(manifest_path)
     settings = dict(settings or {})
     reference_hash = _file_fingerprint(reference_audio)
-    chunks = split_narration(normalized, max_chars=max_chars or getattr(provider, "recommended_chunk_chars", 700))
-    old_chunks = {item.get("index"): item for item in manifest.get("chunks", [])}
+    effective_max_chars = max_chars if max_chars is not None else getattr(provider, "recommended_chunk_chars", 700)
+    chunks = split_narration(normalized, max_chars=effective_max_chars)
+    old_chunks = {item.get("index"): item for item in manifest.get("chunks", [])
+                  if isinstance(item.get("index"), int) and 0 <= item.get("index") < len(chunks)}
     manifest.update({"version": 1, "provider": provider.provider_id,
                      "language": language, "source_sha256": hashlib.sha256(normalized.encode("utf-8")).hexdigest(),
                      "reference_sha256": reference_hash, "chunk_count": len(chunks)})
