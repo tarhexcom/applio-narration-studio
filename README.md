@@ -99,3 +99,21 @@ Applio is made possible thanks to these projects and their references:
 <a href="https://github.com/IAHispano/Applio/graphs/contributors" target="_blank">
   <img src="https://contrib.rocks/image?repo=IAHispano/Applio" />
 </a>
+
+
+## Applio Narration Studio — Google Drive Batch (Colab)
+
+A dedicated Colab notebook is available for batch voice conversion of long narration files directly from Google Drive:
+
+- Notebook: [Applio Narration Studio Drive Batch](./assets/Applio_Narration_Studio_Drive_Batch.ipynb)
+- Input folder: `/content/drive/MyDrive/Narrations/input`
+- Output folder: `/content/drive/MyDrive/Narrations/output`
+- Supports MP3, WAV, FLAC, OGG and other audio formats accepted by the Applio inference engine.
+- Supports MP3/WAV/FLAC/OGG/M4A export through Applio's inference CLI.
+- Batch processing runs one file at a time and can skip existing outputs to resume after an interrupted session.
+
+Open the notebook in Google Colab using this link:
+
+[Open Applio Narration Studio Drive Batch in Colab](https://colab.research.google.com/github/tarhexcom/applio-narration-studio/blob/feature/narration-drive-batch/assets/Applio_Narration_Studio_Drive_Batch.ipynb)
+
+Before running batch conversion, set the exact `.pth` model path and optional `.index` path in section 3B. Use only voice models you own or are authorized to use.
