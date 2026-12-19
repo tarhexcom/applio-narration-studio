@@ -13,7 +13,7 @@ class PersianNormalizationTests(unittest.TestCase):
 
 class ChunkingTests(unittest.TestCase):
     def test_empty_text(self):
-        self.assertEqual(split_narration("  \\n "), [])
+        self.assertEqual(split_narration("  \n "), [])
     def test_limit_and_content(self):
         source = "این یک جمله کوتاه است. " + ("واژه " * 100) + "پایان متن."
         chunks = split_narration(source, max_chars=90, min_chars=10)
