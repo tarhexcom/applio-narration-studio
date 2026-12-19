@@ -6,8 +6,8 @@
   "plugins": [],
   "discord_presence": true,
   "lang": {
-    "override": false,
-    "selected_lang": "en_US"
+    "override": true,
+    "selected_lang": "fa_FA"
   },
   "version": "3.7.2",
   "model_author": "None",
