@@ -1,0 +1,6 @@
+# Install only in a dedicated Python 3.11 worker environment.
+# Keep this separate from Applio's pinned Torch/Transformers stack.
+chatterbox-tts
+huggingface_hub
+safetensors
+soundfile
