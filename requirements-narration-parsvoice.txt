@@ -1,1 +1,3 @@
-# Optional isolated ParsVoice worker. Validate Python/Torch compatibility before install.\ncoqui-tts\nsoundfile\n
+# Optional isolated ParsVoice worker. Validate Python/Torch compatibility before install.
+coqui-tts
+soundfile
