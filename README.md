@@ -114,7 +114,9 @@ A dedicated Colab notebook is available for batch voice conversion of long narra
 
 Open the notebook in Google Colab using this link:
 
-[Open Applio Narration Studio Drive Batch in Colab](https://colab.research.google.com/github/tarhexcom/applio-narration-studio/blob/feature/narration-drive-batch/assets/Applio_Narration_Studio_Drive_Batch.ipynb)
+[Open the unified Applio + Narration Studio Gradio UI in Colab](https://colab.research.google.com/github/tarhexcom/applio-narration-studio/blob/feature/unified-gradio-narration/assets/Applio.ipynb)
+
+[Open Applio Narration Studio Drive Batch in Colab](https://colab.research.google.com/github/tarhexcom/applio-narration-studio/blob/feature/unified-gradio-narration/assets/Applio_Narration_Studio_Drive_Batch.ipynb)
 
 Before running batch conversion, set the exact `.pth` model path and optional `.index` path in section 3B. Use only voice models you own or are authorized to use.
 
