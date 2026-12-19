@@ -42,3 +42,8 @@ Install its optional requirements only in a separate Python 3.11 worker environm
     python -m pip install -r requirements-narration-chatterbox.txt
 
 The provider adapter's behavior is covered with a fake model/writer. This verifies the adapter contract and argument mapping without downloading multi-gigabyte weights or claiming real GPU/audio quality validation.
+
+
+## Additional optional providers
+
+The optional ParsVoice XTTS-v2 and Gemini Flash-Lite TTS adapters are now available in `narration_studio/providers/parsvoice_xtts.py` and `narration_studio/providers/gemini_tts.py`. Their runtime dependencies are isolated in `requirements-narration-parsvoice.txt` and `requirements-narration-gemini.txt`. The default registry registers both adapters without loading model weights or cloud SDKs. Audio8 Persian remains experimental and is not yet wired into the provider contract; its published quality notes and custom inference pipeline require a dedicated adapter and benchmark before enabling it.
