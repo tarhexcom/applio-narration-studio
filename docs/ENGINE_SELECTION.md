@@ -23,3 +23,14 @@
 
 ## Important limitations
 Gemini is not free merely because it runs from Colab; API billing/quotas apply. Audio8 Persian's published evaluation describes somewhat robotic prosody and limited unseen-speaker cloning. ParsVoice XTTS-v2 is a separate Persian fine-tune; do not assume stock XTTS-v2 supports Persian.
+
+
+## Authorized Google API project pool
+
+The optional Google API pool can round-robin new requests across distinct,
+owner-authorized projects for fair workload dispatch and project isolation.
+API keys are read from environment variables (use Colab Secrets), never stored
+in source files. A confirmed quota-exhaustion response pauses the whole pool;
+the failed request is not retried on another account. Transient service
+capacity failures should use bounded backoff against the same project.
+See [Google API Pool Manager](./GOOGLE_API_POOL.md).
