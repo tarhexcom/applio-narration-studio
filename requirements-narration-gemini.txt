@@ -1,1 +1,2 @@
-# Lightweight cloud provider; no local TTS weights or GPU required.\ngoogle-genai>=2.33.0\n
+# Lightweight cloud provider; no local TTS weights or GPU required.
+google-genai>=2.33.0
