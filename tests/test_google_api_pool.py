@@ -62,3 +62,80 @@ class GoogleAPIAccountPoolTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+    def test_gemini_provider_uses_pool_and_records_project(self):
+        class Inline:
+            data = b"RIFF-test-audio"
+        class Part:
+            inline_data = Inline()
+        class Content:
+            parts = [Part()]
+        class Candidate:
+            content = Content()
+        class Response:
+            candidates = [Candidate()]
+        class Models:
+            def generate_content(self, **kwargs):
+                return Response()
+        class Client:
+            models = Models()
+        class Account:
+            account_id = "pool-account"
+            def api_key(self):
+                return "fake-key"
+        class Pool:
+            paused = False
+            def select_account(self, model):
+                return Account()
+            def mark_quota_exhausted(self, account_id, detail):
+                self.paused = True
+        from narration_studio.providers.gemini_tts import GeminiTTSProvider
+        with patch("google.genai.Client", return_value=Client(), create=True):
+            # Inject the SDK module lazily without installing google-genai in tests.
+            import sys, types
+            google = types.ModuleType("google")
+            genai = types.ModuleType("google.genai")
+            genai.Client = lambda api_key: Client()
+            google.genai = genai
+            with patch.dict(sys.modules, {"google": google, "google.genai": genai}):
+                with __import__("tempfile").TemporaryDirectory() as tmp:
+                    out = __import__("pathlib").Path(tmp) / "chunk.wav"
+                    provider = GeminiTTSProvider(account_pool=Pool())
+                    result = provider.synthesize(type("Req", (), {
+                        "output_path": out, "style": None, "text": "سلام", "language": "fa"
+                    })())
+                    self.assertEqual(result.metadata["project_account_id"], "pool-account")
+                    self.assertTrue(out.is_file())
+
+    def test_gemini_quota_error_pauses_pool_without_failover(self):
+        class Models:
+            def generate_content(self, **kwargs):
+                raise RuntimeError("429 RESOURCE_EXHAUSTED quota exceeded")
+        class Client:
+            models = Models()
+        class Account:
+            account_id = "pool-account"
+            def api_key(self):
+                return "fake-key"
+        class Pool:
+            paused = False
+            def select_account(self, model):
+                return Account()
+            def mark_quota_exhausted(self, account_id, detail):
+                self.paused = True
+        import sys, types
+        google = types.ModuleType("google")
+        genai = types.ModuleType("google.genai")
+        genai.Client = lambda api_key: Client()
+        google.genai = genai
+        from narration_studio.providers.gemini_tts import GeminiTTSProvider
+        pool = Pool()
+        with patch.dict(sys.modules, {"google": google, "google.genai": genai}):
+            with __import__("tempfile").TemporaryDirectory() as tmp:
+                out = __import__("pathlib").Path(tmp) / "chunk.wav"
+                provider = GeminiTTSProvider(account_pool=pool)
+                with self.assertRaisesRegex(RuntimeError, "RESOURCE_EXHAUSTED"):
+                    provider.synthesize(type("Req", (), {
+                        "output_path": out, "style": None, "text": "سلام", "language": "fa"
+                    })())
+        self.assertTrue(pool.paused)
