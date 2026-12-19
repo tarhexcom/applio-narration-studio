@@ -57,10 +57,11 @@ def _run_narration(text, provider_id, reference_audio, output_root, max_chars, s
         return f"خطا در تولید نریشن: {type(exc).__name__}: {exc}\n\n{details}", []
 
 
-def narration_tab():
+def narration_tab(translate=lambda text: text):
     with step_card(
         1,
         "Narration engine",
+        translate=translate,
         description="Select a Persian TTS engine. Local model packages load only when selected.",
     ):
         provider = gr.Dropdown(
@@ -83,6 +84,7 @@ def narration_tab():
     with step_card(
         2,
         "Narration text",
+        translate=translate,
         description="Paste the complete script. It is normalized and split at sentence boundaries.",
     ):
         text = gr.Textbox(
@@ -101,6 +103,7 @@ def narration_tab():
     with step_card(
         3,
         "Output and resume",
+        translate=translate,
         description="Each completed chunk is checkpointed. Re-running the same job resumes matching chunks.",
     ):
         output_root = gr.Textbox(
