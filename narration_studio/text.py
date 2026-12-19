@@ -16,8 +16,8 @@ def normalize_persian_text(text: str, *, convert_digits: bool = True) -> str:
     if convert_digits:
         value = value.translate(_ARABIC_DIGITS)
     value = value.replace("\u0640", "")
-    value = re.sub(r"[\\t\\r\\f\\v ]+", " ", value)
-    value = re.sub(r" *\\n *", "\\n", value)
-    value = re.sub(r"\\n{3,}", "\\n\\n", value)
-    value = re.sub(r" +([،؛؟.!:])", r"\\1", value)
+    value = re.sub(r"[\t\r\f\v ]+", " ", value)
+    value = re.sub(r" *\n *", "\n", value)
+    value = re.sub(r"\n{3,}", "\n\n", value)
+    value = re.sub(r" +([،؛؟.!:])", r"\1", value)
     return value.strip()
