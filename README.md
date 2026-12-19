@@ -139,3 +139,8 @@ Optional worker dependencies:
 Run foundation tests:
 
     python -m unittest discover -s tests -v
+
+
+### Additional optional TTS engines
+
+The provider registry now also includes optional ParsVoice XTTS-v2 and direct Gemini Flash-Lite TTS adapters. Install only the selected worker requirements; see [engine selection and Colab performance guidance](./docs/ENGINE_SELECTION.md). Gemini requires `GEMINI_API_KEY` and may incur API charges. ParsVoice runs in an isolated worker and downloads its model only when first used.
