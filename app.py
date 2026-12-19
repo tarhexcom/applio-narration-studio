@@ -216,7 +216,7 @@ def build_ui():
 
 
 def launch_gradio(server_name: str, server_port: int) -> None:
-    app, _, _ = Applio.launch(
+    app, local_url, share_url = Applio.launch(
         favicon_path="assets/ICON.ico",
         share=_has_share,
         inbrowser=_has_open,
@@ -240,6 +240,15 @@ def launch_gradio(server_name: str, server_port: int) -> None:
             else {}
         ),
     )
+
+    # Print the browser URL explicitly: Colab may not surface Gradio's
+    # startup log reliably when the server keeps the cell running.
+    public_url = share_url or local_url
+    print(f"\\nApplio is running. Open the panel: {public_url}", flush=True)
+    if share_url:
+        print("Keep this Colab cell running while using Applio.", flush=True)
+    else:
+        print("No public share URL was returned. Check Gradio startup output and sharing configuration.", flush=True)
 
     # Mount TensorBoard proxy so it's accessible from any origin
     from rvc.lib.tools.launch_tensorboard import get_tb_url
