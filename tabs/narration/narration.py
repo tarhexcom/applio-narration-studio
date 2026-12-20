@@ -1,6 +1,6 @@
 """Unified long-form Persian narration workspace inside the existing Applio Gradio app."""
-
 import os
+import re
 from pathlib import Path
 import traceback
 
@@ -11,27 +11,31 @@ from assets.app_shell import step_card
 
 def _provider_choices():
     return [
-        ("Chatterbox Persian Expressive (local)", "chatterbox-persian-expressive"),
-        ("ParsVoice XTTS-v2 (local)", "parsvoice-xtts-v2"),
-        ("Google Gemini TTS (cloud)", "gemini-flash-lite-tts"),
+        ("Chatterbox Persian Expressive (local worker required)", "chatterbox-persian-expressive"),
+        ("ParsVoice XTTS-v2 (local worker required)", "parsvoice-xtts-v2"),
+        ("Google Gemini 3.8 Flash-Lite TTS (cloud)", "gemini-flash-lite-tts"),
     ]
 
 
-def _run_narration(text, provider_id, reference_audio, output_root, max_chars, style, progress=gr.Progress()):
+def _run_narration(text, provider_id, reference_audio, output_root, job_name, max_chars, style, progress=gr.Progress()):
     try:
         if not text or not text.strip():
             raise ValueError("متن نریشن خالی است.")
         from narration_studio.factory import create_default_registry
         from narration_studio.jobs import run_narration_job
+        from narration_studio.pool_config import load_gemini_account_pool_from_env
 
-        # Providers are registered lazily; their heavyweight model packages are
-        # imported only when the selected provider starts synthesis.
-        registry = create_default_registry()
+        # Credentials are read only from runtime environment/Colab Secrets.
+        registry = create_default_registry(
+            gemini_account_pool=load_gemini_account_pool_from_env()
+        )
         provider = registry.get(provider_id)
 
+        safe_job_name = re.sub(r"[^A-Za-z0-9._-]+", "-", (job_name or "").strip()).strip(".-_")
+        if not safe_job_name:
+            raise ValueError("برای پروژه یک نام معتبر وارد کنید.")
         root = Path(output_root).expanduser().resolve()
-        root.mkdir(parents=True, exist_ok=True)
-        job_dir = root / "narration_job"
+        job_dir = root / safe_job_name
         job_dir.mkdir(parents=True, exist_ok=True)
         manifest = job_dir / "manifest.json"
 
@@ -66,7 +70,7 @@ def narration_tab(translate=lambda text: text):
     ):
         provider = gr.Dropdown(
             choices=_provider_choices(),
-            value="chatterbox-persian-expressive",
+            value="gemini-flash-lite-tts",
             label="موتور تولید نریشن",
             interactive=True,
         )
@@ -110,12 +114,13 @@ def narration_tab(translate=lambda text: text):
             label="مسیر ذخیره خروجی",
             value=os.path.join(os.getcwd(), "logs", "narrations"),
         )
+        job_name = gr.Textbox(label="نام پروژه", value="narration-01")
         run_button = gr.Button("شروع / ادامه تولید نریشن", variant="primary")
         status = gr.Textbox(label="وضعیت پردازش", lines=6, interactive=False)
         files = gr.File(label="قطعه‌های تولیدشده", file_count="multiple", interactive=False)
 
     run_button.click(
         fn=_run_narration,
-        inputs=[text, provider, reference, output_root, max_chars, style],
+        inputs=[text, provider, reference, output_root, job_name, max_chars, style],
         outputs=[status, files],
     )
