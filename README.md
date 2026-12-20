@@ -114,7 +114,9 @@ A dedicated Colab notebook is available for batch voice conversion of long narra
 
 Open the notebook in Google Colab using this link:
 
-[Open Applio Narration Studio Drive Batch in Colab](https://colab.research.google.com/github/tarhexcom/applio-narration-studio/blob/feature/narration-drive-batch/assets/Applio_Narration_Studio_Drive_Batch.ipynb)
+[Open the unified Applio + Narration Studio Gradio UI in Colab](https://colab.research.google.com/github/tarhexcom/applio-narration-studio/blob/feature/unified-gradio-narration/assets/Applio.ipynb)
+
+[Open Applio Narration Studio Drive Batch in Colab](https://colab.research.google.com/github/tarhexcom/applio-narration-studio/blob/feature/unified-gradio-narration/assets/Applio_Narration_Studio_Drive_Batch.ipynb)
 
 Before running batch conversion, set the exact `.pth` model path and optional `.index` path in section 3B. Use only voice models you own or are authorized to use.
 
@@ -130,7 +132,7 @@ Run the foundation tests with:
 
 ### Persian TTS provider foundation
 
-Phase 1 now includes a provider registry, resumable chunk-by-chunk narration jobs, and an optional Chatterbox Persian Expressive adapter. The Chatterbox adapter loads its model lazily and is intended for a separate Python 3.11 worker environment; it does not add Chatterbox dependencies to Applio's main installation. See [Phase 1 documentation](./docs/PHASE_1_FOUNDATION.md).
+Phase 1 now includes a provider registry, resumable chunk-by-chunk narration jobs, and an optional Chatterbox Persian Expressive adapter. The Chatterbox adapter loads its model lazily. It is now exposed through the unified Gradio Narration Studio tab; install its optional package in the shared runtime only after verifying compatibility with Applio's pinned dependencies. See [Phase 1 documentation](./docs/PHASE_1_FOUNDATION.md).
 
 Optional worker dependencies:
 
@@ -143,7 +145,7 @@ Run foundation tests:
 
 ### Additional optional TTS engines
 
-The provider registry now also includes optional ParsVoice XTTS-v2 and direct Gemini Flash-Lite TTS adapters. Install only the selected worker requirements; see [engine selection and Colab performance guidance](./docs/ENGINE_SELECTION.md). Gemini requires `GEMINI_API_KEY` and may incur API charges. ParsVoice runs in an isolated worker and downloads its model only when first used.
+The provider registry now also includes optional ParsVoice XTTS-v2 and direct Gemini Flash-Lite TTS adapters. Gemini is included in the shared runtime requirements. Chatterbox and ParsVoice remain optional local packages and must pass the shared-runtime dependency compatibility check before installation; see [engine selection and Colab performance guidance](./docs/ENGINE_SELECTION.md). Gemini requires `GEMINI_API_KEY` and may incur API charges. ParsVoice runs in an isolated worker and downloads its model only when first used.
 
 
 ### Google API Pool Manager

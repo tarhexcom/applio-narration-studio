@@ -385,3 +385,22 @@ html { scrollbar-gutter: stable; }
   #applio-page-inference input:is([type="text"], [type="number"]):not([readonly]),
   #applio-page-inference textarea:not([readonly]) { font-size: 16px !important; }
 }
+
+
+/* Persian localization: right-to-left layout and Persian-first typography. */
+body, .gradio-container, .gradio-container * { font-family: Vazirmatn, Tahoma, "Segoe UI", sans-serif !important; }
+body, .gradio-container { direction: rtl; }
+#applio-sidebar { inset: 16px 12px 16px auto !important; text-align: right; }
+#applio-content { margin-right: 284px !important; margin-left: 0 !important; text-align: right; }
+.applio-nav-heading h2, #applio-sidebar button.applio-nav-item { text-align: right !important; }
+.applio-nav-item.primary::after { right: 4px !important; left: auto !important; }
+#applio-navigation { padding-left: 4px !important; padding-right: 0 !important; }
+.applio-page-heading { direction: rtl; }
+.applio-page-heading > div { text-align: right; }
+.applio-card, .applio-card-head { direction: rtl; text-align: right; }
+.applio-page label, .applio-page .block-label, .applio-page input, .applio-page textarea { text-align: right; }
+.applio-sidebar-footer, .applio-sidebar-resources, .applio-sidebar-support { direction: rtl; }
+@media (max-width: 900px) {
+  #applio-sidebar { inset: 12px 12px 12px auto !important; }
+  #applio-content { margin-right: 0 !important; margin-left: 0 !important; }
+}

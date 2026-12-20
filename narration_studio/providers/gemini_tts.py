@@ -1,13 +1,14 @@
-"""Direct Google Gemini TTS adapter with optional authorized project-pool dispatch."""
+"""Google Gemini TTS adapter using the official Gemini 3.8 TTS request format."""
 import os
 from pathlib import Path
 from typing import Any, Dict
+
 from .base import TTSProvider, SynthesisRequest, SynthesisResult
 
 
 class GeminiTTSProvider(TTSProvider):
     provider_id = "gemini-flash-lite-tts"
-    display_name = "Google Gemini Flash-Lite TTS"
+    display_name = "Google Gemini 3.8 Flash-Lite TTS"
     supported_languages = ("fa", "fa-IR", "multilingual")
     supports_voice_cloning = False
     recommended_chunk_chars = 3500
@@ -31,7 +32,7 @@ class GeminiTTSProvider(TTSProvider):
             return self._clients[account.account_id], account.account_id
         if self._client is None:
             if not os.getenv("GEMINI_API_KEY"):
-                raise RuntimeError("Set GEMINI_API_KEY to use Gemini TTS")
+                raise RuntimeError("Set GEMINI_API_KEY in the runtime secrets to use Gemini TTS")
             try:
                 from google import genai
             except ImportError as exc:
@@ -48,29 +49,41 @@ class GeminiTTSProvider(TTSProvider):
     def synthesize(self, request: SynthesisRequest) -> SynthesisResult:
         out = Path(request.output_path)
         out.parent.mkdir(parents=True, exist_ok=True)
-        style = request.style or "Natural, clear Persian narration. Keep a consistent voice and moderate pace."
         client, account_id = self._client_for_request()
+        text_part = {"text": request.text}
+        if request.style:
+            text_part["speech_metadata"] = {"style": request.style}
         try:
             response = client.models.generate_content(
                 model=self.model_id,
-                contents=[{"role": "user", "parts": [{"text": style + "\n\n" + request.text}]}],
-                config={"response_modalities": ["AUDIO"],
-                        "speech_config": {"voice_config": {"voice": self.voice}}},
+                contents=[{"role": "user", "parts": [text_part]}],
+                config={
+                    "response_modalities": ["AUDIO"],
+                    "speech_config": {
+                        "language_code": "fa-IR",
+                        "voice_config": {"voice": self.voice},
+                    },
+                },
             )
         except Exception as exc:
             if account_id and self.account_pool is not None and self._is_quota_exhaustion(exc):
                 self.account_pool.mark_quota_exhausted(account_id, str(exc))
             raise
+
         audio = None
-        for part in response.candidates[0].content.parts:
-            inline = getattr(part, "inline_data", None)
-            if inline is not None and getattr(inline, "data", None):
-                audio = inline.data
+        for candidate in getattr(response, "candidates", []) or []:
+            content = getattr(candidate, "content", None)
+            for part in getattr(content, "parts", []) or []:
+                inline = getattr(part, "inline_data", None)
+                if inline is not None and getattr(inline, "data", None):
+                    audio = inline.data
+                    break
+            if audio is not None:
                 break
         if audio is None:
             raise RuntimeError("Gemini TTS response did not contain audio data")
         out.write_bytes(audio)
-        metadata = {"model_id": self.model_id, "voice": self.voice}
+        metadata = {"model_id": self.model_id, "voice": self.voice, "format": "wav"}
         if account_id:
             metadata["project_account_id"] = account_id
         return SynthesisResult(audio_path=out, sample_rate=24000,
