@@ -47,13 +47,14 @@ def _make_chunks(source: Path, folder: Path, duration: float, chunk_seconds: int
     while start < duration:
         length = min(float(chunk_seconds), duration - start)
         target = folder / f"chunk_{index + 1:04d}.wav"
-        if not target.is_file() or target.stat().st_size == 0:
-            subprocess.run(
-                ["ffmpeg", "-y", "-v", "error", "-ss", f"{start:.3f}", "-i", str(source),
-                 "-t", f"{length:.3f}", "-vn", "-ac", "1", "-ar", "16000",
-                 "-c:a", "pcm_s16le", str(target)],
-                check=True, capture_output=True, timeout=max(120, int(length * 4)),
-            )
+        # Refresh temporary chunks from the current source. Transcript checkpoints
+        # are reused separately and guarded by source/config fingerprints.
+        subprocess.run(
+            ["ffmpeg", "-y", "-v", "error", "-ss", f"{start:.3f}", "-i", str(source),
+             "-t", f"{length:.3f}", "-vn", "-ac", "1", "-ar", "16000",
+             "-c:a", "pcm_s16le", str(target)],
+            check=True, capture_output=True, timeout=max(120, int(length * 4)),
+        )
         chunks.append({"index": index, "start_seconds": start, "end_seconds": start + length,
                        "path": str(target)})
         if start + length >= duration:
@@ -106,15 +107,22 @@ def run_transcription_job(
     provider = provider or GeminiTranscriptionProvider()
     duration = _duration(source)
     chunks = _make_chunks(source, out / "chunks", duration, chunk_seconds, overlap_seconds)
+    provider_model = getattr(provider, "model_id", None)
     manifest = {"version": 1, "source": str(source), "source_sha256": source_hash,
-                "provider": provider.provider_id, "language": language,
-                "duration_seconds": duration, "chunk_seconds": chunk_seconds,
-                "overlap_seconds": overlap_seconds, "chunks": [], "status": "running"}
+                "provider": provider.provider_id, "provider_model": provider_model,
+                "language": language, "duration_seconds": duration,
+                "chunk_seconds": chunk_seconds, "overlap_seconds": overlap_seconds,
+                "chunks": [], "status": "running"}
     old = {}
     if manifest_path.is_file():
         try:
             previous = json.loads(manifest_path.read_text(encoding="utf-8"))
-            if previous.get("source_sha256") == source_hash and previous.get("provider") == provider.provider_id and previous.get("language") == language:
+            if (previous.get("source_sha256") == source_hash
+                    and previous.get("provider") == provider.provider_id
+                    and previous.get("provider_model") == provider_model
+                    and previous.get("language") == language
+                    and previous.get("chunk_seconds") == chunk_seconds
+                    and previous.get("overlap_seconds") == overlap_seconds):
                 old = {item["index"]: item for item in previous.get("chunks", []) if "index" in item}
         except (ValueError, OSError, KeyError):
             old = {}
