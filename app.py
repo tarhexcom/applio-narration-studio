@@ -127,6 +127,7 @@ def build_ui():
     from tabs.download.download import download_tab
     from tabs.tts.tts import tts_tab
     from tabs.narration.narration import narration_tab
+    from tabs.transcription.transcription import transcription_tab
     from tabs.voice_blender.voice_blender import voice_blender_tab
     from tabs.plugins.plugins import plugins_tab
     from tabs.settings.settings import settings_tab
@@ -200,6 +201,7 @@ def build_ui():
                 "realtime": realtime_tab,
                 "tts": tts_tab,
                 "narration": lambda: narration_tab(i18n),
+                "transcription": lambda: transcription_tab(i18n),
                 "models": download_tab,
                 "training": train_tab,
                 "blender": voice_blender_tab,
