@@ -27,6 +27,7 @@ SECTIONS = (
             ("realtime", "Realtime"),
             ("tts", "Text to Speech"),
             ("narration", "Narration Studio"),
+            ("transcription", "Speech to Text"),
         ),
     ),
     (
@@ -54,6 +55,7 @@ DESCRIPTIONS = {
     "realtime": "Transform your voice live with microphone input and realtime controls.",
     "tts": "Generate speech from text and convert it with your voice models.",
     "narration": "Generate long-form Persian narration with resumable TTS engines.",
+    "transcription": "Transcribe audio with resumable Gemini-powered speech recognition.",
     "models": "Download and import voice models, indexes and pretrained weights.",
     "training": "Prepare your dataset, extract features, train and export a voice model.",
     "blender": "Combine two voice models into a single checkpoint.",
