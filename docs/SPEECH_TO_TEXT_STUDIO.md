@@ -9,7 +9,7 @@ The first integrated increment adds a Gradio transcription tab backed by a provi
 - Language: automatic, Persian, English, Arabic or Turkish.
 - Long audio: FFmpeg-based mono 16 kHz WAV chunks with configurable overlap.
 - Resume: completed chunk transcripts are checkpointed and reused when the source hash, provider and language match.
-- Outputs: UTF-8 `transcript.txt`, structured `transcript.json` and `transcription_manifest.json`.
+- Outputs: UTF-8 `transcript.txt`, `transcript.srt` (SubRip), structured `transcript.json` and `transcription_manifest.json`.
 
 ## Important capability boundaries
 
